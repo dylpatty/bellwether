@@ -71,3 +71,4 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;c
 :root[data-motion=none] *,:root[data-motion=none] *::before{animation-duration:.010ms!important;animation-delay:0s!important;transition-duration:.010ms!important}
 ::view-transition{pointer-events:none}.none.slot{grid-column:auto;align-self:start;align-content:center;padding:44px 24px;min-height:300px}.nw{flex-wrap:nowrap!important}.nw>:last-child{white-space:nowrap;text-align:right}.fill{align-content:stretch}
 @media(max-width:520px){.li .spark{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spark.full{width:100%;height:100%}.g{flex:none}.card>header>.link{white-space:nowrap}
