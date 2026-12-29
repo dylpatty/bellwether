@@ -3,3 +3,4 @@ site/data/
 .cache/
 *.log
 .claude/
+archive/
