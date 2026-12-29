@@ -1,0 +1,39 @@
+name: Nightly picks
+# Runs after the close every trading day: collect, score, check news, pick, grade, publish.
+on:
+  schedule:
+    - cron: '40 21 * * 1-5'   # 4:40 pm New York in winter, 5:40 pm in summer
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm test
+      - name: Restore saved data
+        run: |
+          mkdir -p .cache site/data
+          gh release download data -p cache.tgz -O - | tar xz -C .cache || echo "no saved cache yet"
+      - run: npm run nightly
+      - name: Save data for the next run
+        run: |
+          tar czf cache.tgz -C .cache --exclude='*.log' .
+          tar czf site-data.tgz -C site/data .
+          gh release view data >/dev/null 2>&1 || gh release create data --title "Saved data" --notes "Working files used by the automation. Not a software release." --latest=false
+          gh release upload data cache.tgz site-data.tgz --clobber
+      - name: Log picks and grades
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history; git diff --cached --quiet || { git commit -m "Picks and grades for $(date -u +%F)"; git pull --rebase origin main; git push; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

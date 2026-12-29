@@ -1,0 +1,4 @@
+// Local preview server: npm run serve
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const root = path.resolve('site'), T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' }, port = +(process.env.PORT || 4173);
+http.createServer((q, r) => { let p = path.normalize(path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname))); if (!p.startsWith(root)) { r.writeHead(403); return r.end(); } if (p === root || p.endsWith(path.sep)) p = path.join(p, 'index.html'); fs.readFile(p, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(e ? 'not found' : b); }); }).listen(port, '127.0.0.1', () => console.log('http://localhost:' + port));

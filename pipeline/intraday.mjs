@@ -1,0 +1,10 @@
+// Runs through the trading day: fresh prices, headlines and grades, written to one small file (data/live.json).
+import fs from 'node:fs'; import { get } from './lib/net.mjs'; import * as mk from './lib/market.mjs'; import { marketNews } from './lib/news.mjs'; import { settle, scorecard } from './lib/ledger.mjs'; import { INDICES } from './lib/emit.mjs';
+const OUT = process.env.SITE_DATA || 'site/data', LEDGER = process.env.LEDGER || 'history/ledger.json', J = f => JSON.parse(fs.readFileSync(f)), st = J(OUT + '/stocks.json').cols, q = {}, ledger = J(LEDGER), g = x => +x.toPrecision(6);
+// Prices for every company share and the larger funds, 20 per request
+const want = st.y.filter((y, i) => st.t[i] === 'stock' || st.t[i] === 'fund'), sp = await mk.sparks(want, '1d', 8); let n = 0; for (const [y, s] of sp) { const p = s.p ?? s.c.at(-1); if (!(p > 0)) continue; q[y] = [g(p), s.ch == null ? null : +s.ch.toFixed(2), 0]; n++; } console.log('quotes', n, 'of', want.length); if (n < want.length * .5) throw new Error('too few quotes; leaving the last good data in place');
+const need = [...new Set(ledger.filter(p => !p.done).map(p => p.y))], [px, idx, news] = await Promise.all([mk.charts(need, 6), mk.charts([...INDICES.map(i => i.y), 'SPY', 'XIU.TO'], 6), marketNews()]);
+// A pick is only graded on finished prices: today's opening price counts, today's unfinished close is a running mark
+const moved = settle(ledger, y => px.get(y), c => idx.get(c === 'CA' ? 'XIU.TO' : 'SPY')); fs.writeFileSync(LEDGER, JSON.stringify(ledger)); console.log('ledger updates', moved);
+const indices = INDICES.map(i => { const s = idx.get(i.y); if (!s) return null; const k = s.c.length; return { y: i.y, p: +s.c[k - 1].toPrecision(7), ch: +((s.c[k - 1] / s.c[k - 2] - 1) * 100).toFixed(2), sp: s.c.slice(-64).map(x => +x.toPrecision(6)) }; }).filter(Boolean);
+fs.writeFileSync(OUT + '/live.json', JSON.stringify({ at: new Date().toISOString(), q, indices, news, ledger, card: scorecard(ledger) })); console.log('live.json written');

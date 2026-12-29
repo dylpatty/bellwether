@@ -1,0 +1,16 @@
+{
+  "name": "bellwether",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "End-of-day stock tracker, rating engine and 3-pick report for TSX, NASDAQ and NYSE, built on free data.",
+  "scripts": {
+    "nightly": "node --max-old-space-size=6000 pipeline/nightly.mjs",
+    "intraday": "node pipeline/intraday.mjs",
+    "research:fetch": "node --max-old-space-size=6000 pipeline/research/fetch.mjs",
+    "research:train": "node --max-old-space-size=8000 pipeline/research/train.mjs",
+    "serve": "node pipeline/serve.mjs",
+    "test": "node --test pipeline/test/"
+  },
+  "engines": { "node": ">=22" }
+}

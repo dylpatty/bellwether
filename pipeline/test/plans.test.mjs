@@ -1,0 +1,5 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { simulate, breakeven, edge } from '../../site/js/plans-math.js';
+const u = { r: Array.from({ length: 400 }, (_, i) => i % 2 ? null : (i % 4 ? .5 : -.1)), s: Array.from({ length: 400 }, () => .04) };
+test('edge is measured on active days only', () => { const e = edge(u); assert.equal(e.active, .5); assert.ok(Math.abs(e.pick - .2) < 1e-9); assert.ok(Math.abs(e.excess - .16) < 1e-9); });
+test('fees hurt, better data helps, higher trading costs hurt', () => { const b = { account: 10000, sims: 300 }, m = o => simulate(u, { ...b, ...o }).median; assert.ok(m({}) > m({ monthly: 100 })); assert.ok(m({ lift: 20 }) > m({})); assert.ok(m({ tradeCost: .3 }) < m({})); assert.ok(Math.abs(m({}) - m({ monthly: 100 }) - 1200) < 250); });
+test('break-even account scales with the fee', () => { const a = breakeven(u, { lift: 10, monthly: 100 }), b = breakeven(u, { lift: 10, monthly: 200 }); assert.ok(Math.abs(b / a - 2) < 1e-9); assert.equal(breakeven(u, { lift: 0, monthly: 100 }), Infinity); });

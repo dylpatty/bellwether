@@ -1,0 +1,3 @@
+// Second-source price check. The exchange's bulk list is sometimes one session behind, so the lag is worked out first.
+export function crossCheck(rows, tol = .04) { // rows: [{ y, p, c: [..recent closes, newest last] }]
+  if (rows.length < 50) return { checked: 0, lag: 0, bad: [] }; const med = k => { const v = rows.filter(r => r.c.length > k).map(r => Math.abs(r.c[r.c.length - 1 - k] / r.p - 1)).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : 9; }, m = [0, 1, 2].map(med), lag = m.indexOf(Math.min(...m)); return { checked: rows.length, lag, median: +(m[lag] * 100).toFixed(3), bad: rows.filter(r => r.c.length <= lag || Math.abs(r.c[r.c.length - 1 - lag] / r.p - 1) > tol).map(r => r.y) }; }

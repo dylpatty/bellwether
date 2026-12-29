@@ -1,0 +1,31 @@
+name: Intraday refresh
+# Fresh prices, headlines and grades about every 30 minutes while markets are open. GitHub may start these a little late.
+on:
+  schedule:
+    - cron: '45 14 * * 1-5'
+    - cron: '15,45 15-20 * * 1-5'
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Restore last night's data
+        run: mkdir -p site/data && gh release download data -p site-data.tgz -O - | tar xz -C site/data
+      - run: npm run intraday
+      - name: Log grades
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history; git diff --cached --quiet || { git commit -m "Grade update $(date -u +'%F %H:%M') UTC"; git pull --rebase origin main; git push; }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
