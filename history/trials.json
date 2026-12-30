@@ -1,1 +1,21 @@
-{"dip":[{"m":"h24","day":20816,"picked":"2026-12-29","y":"VTRS","s":"VTRS","n":"Viatris Inc.","x":"NASDAQ","c":"US","px":19.29,"vol":0.0185,"score":99,"trig":18.904,"sec":"Health Care","wait":true},{"m":"h24","day":20816,"picked":"2026-12-29","y":"MPLX","s":"MPLX","n":"MPLX LP","x":"NYSE","c":"US","px":59.42,"vol":0.0134,"score":98,"trig":58.232,"sec":"Energy","wait":true}],"conf":[],"raw":[{"m":"h24","day":20816,"picked":"2026-12-29","y":"VTRS","s":"VTRS","n":"Viatris Inc.","x":"NASDAQ","c":"US","px":19.29,"vol":0.0185,"score":99},{"m":"h24","day":20816,"picked":"2026-12-29","y":"MPLX","s":"MPLX","n":"MPLX LP","x":"NYSE","c":"US","px":59.42,"vol":0.0134,"score":98}],"ca":[{"m":"h24","day":20816,"picked":"2026-12-29","y":"ALA.TO","s":"ALA:TSX","n":"AltaGas Ltd.","x":"TSX","c":"CA","px":58.86,"vol":0.0125,"score":99},{"m":"h24","day":20816,"picked":"2026-12-29","y":"SAP.TO","s":"SAP:TSX","n":"Saputo Inc.","x":"TSX","c":"CA","px":43.82,"vol":0.008,"score":99},{"m":"h24","day":20816,"picked":"2026-12-29","y":"FTS.TO","s":"FTS:TSX","n":"Fortis Inc.","x":"TSX","c":"CA","px":85.35,"vol":0.0059,"score":98}],"avoid":[{"m":"h24","day":20816,"picked":"2026-12-29","y":"USAR","s":"USAR","n":"USA Rare Earth Inc. Class A","x":"NASDAQ","c":"US","px":7.24,"vol":0.0829,"score":1},{"m":"h24","day":20816,"picked":"2026-12-29","y":"IREN","s":"IREN","n":"IREN Limited","x":"NASDAQ","c":"US","px":14.12,"vol":0.0654,"score":1},{"m":"h24","day":20816,"picked":"2026-12-29","y":"MXL","s":"MXL","n":"MaxLinear Inc.","x":"NASDAQ","c":"US","px":45.1,"vol":0.0605,"score":1}]}
+{
+"dip": [
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"VTRS","s":"VTRS","n":"Viatris Inc.","x":"NASDAQ","c":"US","px":19.29,"vol":0.0185,"score":99,"trig":18.904,"sec":"Health Care","wait":true},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"MPLX","s":"MPLX","n":"MPLX LP","x":"NYSE","c":"US","px":59.42,"vol":0.0134,"score":98,"trig":58.232,"sec":"Energy","wait":true}
+],
+"conf": [],
+"raw": [
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"VTRS","s":"VTRS","n":"Viatris Inc.","x":"NASDAQ","c":"US","px":19.29,"vol":0.0185,"score":99},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"MPLX","s":"MPLX","n":"MPLX LP","x":"NYSE","c":"US","px":59.42,"vol":0.0134,"score":98}
+],
+"ca": [
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"ALA.TO","s":"ALA:TSX","n":"AltaGas Ltd.","x":"TSX","c":"CA","px":58.86,"vol":0.0125,"score":99},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"SAP.TO","s":"SAP:TSX","n":"Saputo Inc.","x":"TSX","c":"CA","px":43.82,"vol":0.008,"score":99},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"FTS.TO","s":"FTS:TSX","n":"Fortis Inc.","x":"TSX","c":"CA","px":85.35,"vol":0.0059,"score":98}
+],
+"avoid": [
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"USAR","s":"USAR","n":"USA Rare Earth Inc. Class A","x":"NASDAQ","c":"US","px":7.24,"vol":0.0829,"score":1},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"IREN","s":"IREN","n":"IREN Limited","x":"NASDAQ","c":"US","px":14.12,"vol":0.0654,"score":1},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"MXL","s":"MXL","n":"MaxLinear Inc.","x":"NASDAQ","c":"US","px":45.1,"vol":0.0605,"score":1}
+]
+}

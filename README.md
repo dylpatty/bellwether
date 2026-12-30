@@ -1,8 +1,8 @@
 # Bellwether
 
-Tracks every stock on NASDAQ, NYSE and the TSX (about 17,000 listings), rates them for eight holding periods, and picks up to three each day. If nothing qualifies, it says so. Every pick is logged and graded in public.
+A free stock tracker and daily picker for NASDAQ, NYSE and the TSX (about 17,000 listings). It rates every stock for eight holding periods, picks up to three each day, and says so when nothing qualifies. Every pick is logged and graded in public.
 
-**It is a research tool, not financial advice.**
+**It is a research tool, not financial advice.** Site: https://dylpatty.github.io/bellwether/
 
 ## What the tests showed
 
@@ -14,18 +14,28 @@ Average result per pick after 0.10% trading costs, in years the short-term model
 | 1 week | +0.29% (53%) | +0.13% | +0.54% (51%) | +0.27% |
 | 2 weeks | +0.33% (54%) | +0.28% | +0.68% (51%) | +0.50% |
 
-- The 1-month to 1-year windows did **not** beat the S&P 500 in unseen years. The long-term window beat it in 2004 to 2012 but lagged badly from 2017 to 2024. They are shown for comparison.
-- The 24-hour edge depends on cheap trading. At 0.20% per round trip it no longer beat the S&P 500, and at 0.30% it lost money.
+- **The dip plan** tested best: from the nightly shortlist, buy only what opens at least 2% lower, and sell a day later. It averaged +1.0% a trade in both 2004 to 2012 and 2019 to 2026, and 57% to 59% made money. Shortlisted stocks that did not dip averaged +0.1%. Most of the gain comes right at the open: paying the day's average price instead cut it to about +0.4%. The exact version was chosen after looking at both periods, so expect less in real life.
+- The 24-hour edge needs cheap trading. At 0.20% per round trip it no longer beat the S&P 500, and at 0.30% it lost money. It was once down about 56% from its peak.
+- The 1-month to 1-year windows did **not** beat the S&P 500 in unseen years. The long-term window is unproven.
 - The 48-hour big-move radar was right 89% of the time when at least 75% sure a stock would move 5% either way, and 77% of the time for 5% drops. It does not predict where the price ends up.
+
+## What updates when
+
+| What | How often |
+|---|---|
+| Prices on your screen | Streamed to your browser, refreshed every 2 seconds while markets are open (100 stocks at a time) |
+| Every other price, headlines, provisional grades | About every 10 minutes while a market is open |
+| Picks, ratings, big moves and their reasons, final grades | After each close |
 
 ## How it runs
 
-| Workflow | When | What |
-|---|---|---|
-| `nightly.yml` | After the close, Monday to Friday | Collects prices, filings and news, scores, picks, grades, publishes |
-| `intraday.yml` | About every 30 minutes while markets are open | Fresh prices, headlines and grades |
+`nightly.yml` collects, scores, checks news, picks, grades, archives and publishes after each close. Two later runs repair a failed one. A day's picks never change once made, and picks can never be logged after the market they trade in has opened. `intraday.yml` refreshes prices during the day and never writes the record.
 
-`history/ledger.json` is the permanent record of every pick. Once a day's picks are made, a rerun does not change them.
+- `history/ledger.json` every official pick and its grade
+- `history/trials.json` six versions of the 24-hour strategy, graded side by side
+- `history/moves.json` the biggest drops and pops each day, why they happened, and what the model said the night before
+- `history/days.json` one row per trading day, including days without picks
+- Release `archive-<year>` one file per day with every price, rating, headline and analyst figure, for testing future versions
 
 ## Run it yourself
 
@@ -40,10 +50,10 @@ npm run serve     # opens the site at http://localhost:4173
 ## Layout
 
 - `site/` the website, plain HTML, CSS and JavaScript
-- `pipeline/lib/` data collection, signals, models, news checks, grading
+- `pipeline/lib/` data collection, signals, models, news checks, reasons, grading
 - `pipeline/research/` the code that trained and tested the models
 - `model/` trained models and their test results
 
 ## Data
 
-Yahoo Finance, Nasdaq, TMX, SEC EDGAR and publisher RSS feeds. These are free for personal use. Their terms can restrict commercial use and redistribution, so get licensed data before charging anyone for this.
+Yahoo Finance, Nasdaq, TMX, SEC EDGAR, Cboe, FRED and publisher RSS feeds. These are free for personal use. Their terms can restrict commercial use and redistribution, so get licensed data before charging anyone for this.
