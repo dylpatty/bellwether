@@ -1,15 +1,18 @@
 name: Nightly picks
-# Runs after the close every trading day: collect, score, check news, pick, grade, publish.
+# After the close every trading day: collect, score, check news, pick, grade, archive, publish.
+# The later runs are repairs: if the first one failed they do its job, and if it worked they only refresh data. A day's picks never change.
 on:
   schedule:
-    - cron: '40 21 * * 1-5'   # 4:40 pm New York in winter, 5:40 pm in summer
+    - cron: '40 21 * * 1-5'
+    - cron: '20 23 * * 1-5'
+    - cron: '10 11 * * 2-6'
   workflow_dispatch:
-permissions: { contents: write, pages: write, id-token: write }
+permissions: { contents: write, pages: write, id-token: write, actions: write }
 concurrency: { group: site, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
     env: { GH_TOKEN: '${{ github.token }}' }
     steps:
@@ -21,19 +24,26 @@ jobs:
         run: |
           mkdir -p .cache site/data
           gh release download data -p cache.tgz -O - | tar xz -C .cache || echo "no saved cache yet"
-      - run: npm run nightly
+      - name: Build tonight's data
+        run: npm run nightly || { echo "first try failed, waiting two minutes"; sleep 120; npm run nightly; }
+      - name: Save picks and grades first
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history; git diff --cached --quiet || { git commit -m "Picks and grades for $(date -u +%F)"; for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done; }
+      - name: Archive the day
+        run: |
+          Y=$(date -u +%Y); for f in archive/*.json.gz; do [ -e "$f" ] || continue; Y=$(basename "$f" | cut -c12-15); gh release view "archive-$Y" >/dev/null 2>&1 || gh release create "archive-$Y" --title "Daily archive $Y" --notes "One compressed file per trading day." --latest=false; gh release upload "archive-$Y" "$f" --clobber; done
       - name: Save data for the next run
         run: |
           tar czf cache.tgz -C .cache --exclude='*.log' .
           tar czf site-data.tgz -C site/data .
           gh release view data >/dev/null 2>&1 || gh release create data --title "Saved data" --notes "Working files used by the automation. Not a software release." --latest=false
           gh release upload data cache.tgz site-data.tgz --clobber
-      - name: Log picks and grades
-        run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history; git diff --cached --quiet || { git commit -m "Picks and grades for $(date -u +%F)"; git pull --rebase origin main; git push; }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Keep the schedule switched on
+        if: always()
+        run: for w in nightly.yml intraday.yml; do gh workflow enable "$w" || true; done
