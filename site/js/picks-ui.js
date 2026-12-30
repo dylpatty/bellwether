@@ -58,6 +58,6 @@ export function whatNow() {
     : n < d.buyAt ? ['For the open on ' + dayName(d.buyAt) + ', ' + clockAt(d.buyAt) + ny, 'Opens in ' + until(d.buyAt) + '. The grader buys every pick below at that price and sells a day later. The dip plan further down is stricter: it only buys what opens 2% lower, and it tested better.']
     : n < d.sellAt ? ['Too late to buy these', 'They were for the open on ' + dayName(d.buyAt) + '. If you bought, sell at the open on ' + dayName(d.sellAt) + '. ' + fresh]
     : ['These picks are finished', 'They were sold at the open on ' + dayName(d.sellAt) + '. ' + fresh];
-  return h('div', { class: 'now' + (n >= d.buyAt ? ' past' : '') }, icon('clock', 24), h('div', { class: 'grow' }, h('b', {}, L[0]), h('p', {}, L[1])), h('a', { class: 'link sm hidem', href: 'data/picks.ics' }, 'Add to calendar'));
+  return h('div', { class: 'whatnow' + (n >= d.buyAt ? ' past' : '') }, icon('clock', 24), h('div', { class: 'grow' }, h('b', {}, L[0]), h('p', {}, L[1])), h('a', { class: 'link sm hidem', href: 'data/picks.ics' }, 'Add to calendar'));
 }
 export const syncDips = () => document.querySelectorAll('[data-dip]').forEach(r => r.sync?.());
