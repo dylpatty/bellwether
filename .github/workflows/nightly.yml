@@ -6,6 +6,12 @@ on:
     - cron: '40 21 * * 1-5'
     - cron: '20 23 * * 1-5'
     - cron: '10 11 * * 2-6'
+    # Backups, because GitHub can start runs hours late or skip them. They stop at once if the day is already saved and published.
+    - cron: '5 22 * * 1-5'
+    - cron: '10 0 * * 2-6'
+    - cron: '25 2 * * 2-6'
+    - cron: '20 9 * * 1-6'
+    - cron: '40 12 * * 1-5'
   workflow_dispatch:
 permissions: { contents: write, pages: write, id-token: write, actions: write }
 concurrency: { group: site, cancel-in-progress: false }
@@ -20,14 +26,21 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - id: due
+        name: Is there anything to do?
+        run: node pipeline/due.mjs '${{ github.event_name }}' '${{ github.event.schedule }}' >> "$GITHUB_OUTPUT"
       - run: npm test
+        if: steps.due.outputs.go == 'yes'
       - name: Restore saved data
+        if: steps.due.outputs.go == 'yes'
         run: |
           mkdir -p .cache site/data
           gh release download data -p cache.tgz -O - | tar xz -C .cache || echo "no saved cache yet"
       - name: Build tonight's data
+        if: steps.due.outputs.go == 'yes'
         run: npm run nightly || { echo "first try failed, waiting two minutes"; sleep 120; npm run nightly; }
       - name: Save picks and grades first
+        if: steps.due.outputs.go == 'yes'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add history
@@ -38,19 +51,25 @@ jobs:
             git rebase --abort || true; sleep 8
           done
           echo "::error::the picks could not be recorded, so nothing will be published"; exit 1
+      # The first file of a day is never replaced: it holds the scores as they were when the picks were made. Repairs go in a second file.
       - name: Archive the day
+        if: steps.due.outputs.go == 'yes'
         run: |
-          Y=$(date -u +%Y); for f in archive/*.json.gz; do [ -e "$f" ] || continue; Y=$(basename "$f" | cut -c12-15); gh release view "archive-$Y" >/dev/null 2>&1 || gh release create "archive-$Y" --title "Daily archive $Y" --notes "One compressed file per trading day." --latest=false; gh release upload "archive-$Y" "$f" --clobber; done
+          Y=$(date -u +%Y); for f in archive/*.json.gz; do [ -e "$f" ] || continue; Y=$(basename "$f" | cut -c12-15); gh release view "archive-$Y" >/dev/null 2>&1 || gh release create "archive-$Y" --title "Daily archive $Y" --notes "One compressed file per trading day." --latest=false; N=$(basename "$f"); if gh release view "archive-$Y" --json assets --jq '.assets[].name' | grep -qxF "$N"; then L="${f%.json.gz}-later.json.gz"; cp "$f" "$L"; gh release upload "archive-$Y" "$L" --clobber; else gh release upload "archive-$Y" "$f"; fi; done
       - name: Save data for the next run
+        if: steps.due.outputs.go == 'yes'
         run: |
           tar czf cache.tgz -C .cache --exclude='*.log' .
           tar czf site-data.tgz -C site/data .
           gh release view data >/dev/null 2>&1 || gh release create data --title "Saved data" --notes "Working files used by the automation. Not a software release." --latest=false
           gh release upload data cache.tgz site-data.tgz --clobber
       - uses: actions/configure-pages@v5
+        if: steps.due.outputs.go == 'yes'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.due.outputs.go == 'yes'
         with: { path: site }
       - id: deploy
+        if: steps.due.outputs.go == 'yes'
         uses: actions/deploy-pages@v4
       - name: Keep the schedule switched on
         if: always()

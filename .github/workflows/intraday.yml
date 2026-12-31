@@ -1,9 +1,9 @@
 name: Intraday refresh
-# About every 10 minutes while New York or Toronto is open. GitHub may start these a little late.
+# About every 10 minutes while New York or Toronto is open. Asked for every 5 minutes because GitHub skips some; fresh prices are left alone.
 # It shows provisional grades but never writes the record. The nightly run works every grade out again from finished prices.
 on:
   schedule:
-    - cron: '3,13,23,33,43,53 13-20 * * 1-5'
+    - cron: '3-58/5 13-20 * * 1-5'
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: site, cancel-in-progress: false }
