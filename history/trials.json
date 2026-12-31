@@ -34,8 +34,8 @@
 {"m":"h24","day":20817,"picked":"2026-12-30","y":"SAP.TO","s":"SAP:TSX","n":"Saputo Inc.","x":"TSX","c":"CA","px":43.74,"vol":0.0079,"score":95}
 ],
 "avoid": [
-{"m":"h24","day":20816,"picked":"2026-12-29","y":"USAR","s":"USAR","n":"USA Rare Earth Inc. Class A","x":"NASDAQ","c":"US","px":7.24,"vol":0.0829,"score":1,"entry":7.17,"entryDay":"2026-12-30","now":6.63,"ret":-0.0763,"bench":-0.0092,"held":1},
-{"m":"h24","day":20816,"picked":"2026-12-29","y":"IREN","s":"IREN","n":"IREN Limited","x":"NASDAQ","c":"US","px":14.12,"vol":0.0654,"score":1,"entry":14.48,"entryDay":"2026-12-30","now":13.04,"ret":-0.1004,"bench":-0.0092,"held":1},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"USAR","s":"USAR","n":"USA Rare Earth Inc. Class A","x":"NASDAQ","c":"US","px":7.24,"vol":0.0829,"score":1,"entry":7.18,"entryDay":"2026-12-30","now":6.63,"ret":-0.0776,"bench":-0.0092,"held":1},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"IREN","s":"IREN","n":"IREN Limited","x":"NASDAQ","c":"US","px":14.12,"vol":0.0654,"score":1,"entry":14.46,"entryDay":"2026-12-30","now":13.04,"ret":-0.0992,"bench":-0.0092,"held":1},
 {"m":"h24","day":20816,"picked":"2026-12-29","y":"MXL","s":"MXL","n":"MaxLinear Inc.","x":"NASDAQ","c":"US","px":45.1,"vol":0.0605,"score":1,"entry":45.43,"entryDay":"2026-12-30","now":44.65,"ret":-0.0182,"bench":-0.0092,"held":1},
 {"m":"h24","day":20817,"picked":"2026-12-30","y":"IONQ","s":"IONQ","n":"IonQ Inc.","x":"NYSE","c":"US","px":33.92,"vol":0.0703,"score":1},
 {"m":"h24","day":20817,"picked":"2026-12-30","y":"NTSK","s":"NTSK","n":"Netskope Inc. Class A","x":"NASDAQ","c":"US","px":44.88,"vol":0.0681,"score":1},
