@@ -1,0 +1,31 @@
+name: Heartbeat
+# GitHub skips most scheduled runs, so this keeps time by itself. Each beat waits, starts whatever is due, then starts the next beat.
+# The wait uses an environment timer, which holds no computer while it counts down. The schedule below only restarts a broken chain.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      pace: { description: 'pace-10 or pace-60', type: string, default: pace-10 }
+permissions: { contents: read, actions: write }
+concurrency: { group: heartbeat, cancel-in-progress: false }
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: { name: '${{ inputs.pace || 'pace-10' }}', deployment: false }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: beat
+        run: node pipeline/beat.mjs >> "$GITHUB_OUTPUT"
+      - if: steps.beat.outputs.intraday == 'yes'
+        run: gh workflow run intraday.yml -f check=true
+      - if: steps.beat.outputs.nightly == 'yes'
+        run: gh workflow run nightly.yml -f check=true
+      - name: Next beat
+        if: always()
+        run: gh workflow run heartbeat.yml -f pace="${{ steps.beat.outputs.pace || 'pace-60' }}"

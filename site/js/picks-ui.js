@@ -10,6 +10,8 @@ export function verdict(id) {
   const t = D.tests.modes[id].res, L = [t.exam, t.exam2].filter(x => x?.n), pad = { h24: .02, w1: .04, w2: .08 }[id] ?? .3;
   const r = L.map(x => x.avg - x.spy > pad ? 1 : x.avg - x.spy < -pad ? -1 : 0), up = r.filter(x => x > 0).length, dn = r.filter(x => x < 0).length;
   if (L.length < 2) return { k: '', t: 'Unproven', s: 'Only one unseen period was long enough to test it, and it lagged the S&P 500 from 2017 to 2024.' };
+  const now = L[0], lag = now.spy - now.avg; // a wide gap in the newest years matters more than an old win
+  if (!['h24', 'w1', 'w2'].includes(id) && lag > Math.max(.5, now.spy * .3)) return { k: 'bad', t: 'Lagged lately', s: 'In 2025 and 2026 it averaged ' + pct(now.avg, 1) + ' against ' + pct(now.spy, 1) + ' for the S&P 500. An index fund did better.' };
   if (up === 2) return { k: 'gold', t: 'Promising, not proven', s: 'It beat the S&P 500 in both unseen periods, but by little enough that luck could explain it.' };
   if (dn === 2) return { k: 'bad', t: 'Lagged the S&P 500', s: 'It averaged less than the S&P 500 in both unseen periods. An index fund did better.' };
   if (up && !dn) return { k: '', t: 'About even', s: 'It beat the S&P 500 in one unseen period and roughly matched it in the other.' };
@@ -55,7 +57,7 @@ export const expired = () => Date.now() >= dipDays().buyAt;
 export function whatNow() {
   const d = dipDays(), n = Date.now(), some = D.picks.modes.h24.picks.length || (D.picks.dip || []).length, t = new Date(d.buyAt), ny = t.getHours() * 60 + t.getMinutes() === 570 ? '' : ' (9:30 am in New York)', fresh = 'New picks come out after the close, about 5 pm in New York.';
   const L = !some ? ['Nothing to buy', 'No stock cleared the bar. Sitting out is the plan. ' + fresh]
-    : n < d.buyAt ? ['For the open on ' + dayName(d.buyAt) + ', ' + clockAt(d.buyAt) + ny, 'Opens in ' + until(d.buyAt) + '. The grader buys every pick below at that price and sells a day later. The dip plan further down is stricter: it only buys what opens 2% lower, and it tested better.']
+    : n < d.buyAt ? ['For the open on ' + dayName(d.buyAt) + ', ' + clockAt(d.buyAt) + ny, 'Opens in ' + until(d.buyAt) + '. The grader buys every pick below at that price and sells ' + (d.sellAt - d.buyAt > 1.5 * 864e5 ? 'at the open on ' + dayName(d.sellAt) + ', so these are held over a break, when news can move prices before you can sell.' : 'a day later.') + ' The dip plan further down is stricter: it only buys what opens 2% lower, and it tested better.']
     : n < d.sellAt ? ['Too late to buy these', 'They were for the open on ' + dayName(d.buyAt) + '. If you bought, sell at the open on ' + dayName(d.sellAt) + '. ' + fresh]
     : ['These picks are finished', 'They were sold at the open on ' + dayName(d.sellAt) + '. ' + fresh];
   return h('div', { class: 'whatnow' + (n >= d.buyAt ? ' past' : '') }, icon('clock', 24), h('div', { class: 'grow' }, h('b', {}, L[0]), h('p', {}, L[1])), h('a', { class: 'link sm hidem', href: 'data/picks.ics' }, 'Add to calendar'));

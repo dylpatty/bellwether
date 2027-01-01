@@ -5,6 +5,8 @@ on:
   schedule:
     - cron: '3-58/5 13-20 * * 1-5'
   workflow_dispatch:
+    inputs:
+      check: { description: 'Only run if something is due', type: boolean, default: false }
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: site, cancel-in-progress: false }
 jobs:
@@ -20,7 +22,7 @@ jobs:
         with: { node-version: 24 }
       - id: open
         name: Is a market open?
-        run: node pipeline/open.mjs ${{ github.event_name }} >> "$GITHUB_OUTPUT"
+        run: node pipeline/open.mjs ${{ inputs.check && 'schedule' || github.event_name }} >> "$GITHUB_OUTPUT"
       - name: Restore last night's data
         if: steps.open.outputs.go == 'yes'
         run: mkdir -p site/data && gh release download data -p site-data.tgz -O - | tar xz -C site/data

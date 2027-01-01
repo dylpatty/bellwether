@@ -13,6 +13,8 @@ on:
     - cron: '20 9 * * 1-6'
     - cron: '40 12 * * 1-5'
   workflow_dispatch:
+    inputs:
+      check: { description: 'Only run if something is due', type: boolean, default: false }
 permissions: { contents: write, pages: write, id-token: write, actions: write }
 concurrency: { group: site, cancel-in-progress: false }
 jobs:
@@ -28,7 +30,7 @@ jobs:
         with: { node-version: 24 }
       - id: due
         name: Is there anything to do?
-        run: node pipeline/due.mjs '${{ github.event_name }}' '${{ github.event.schedule }}' >> "$GITHUB_OUTPUT"
+        run: node pipeline/due.mjs '${{ inputs.check && 'schedule' || github.event_name }}' '${{ github.event.schedule }}' >> "$GITHUB_OUTPUT"
       - run: npm test
         if: steps.due.outputs.go == 'yes'
       - name: Restore saved data
@@ -56,6 +58,10 @@ jobs:
         if: steps.due.outputs.go == 'yes'
         run: |
           Y=$(date -u +%Y); for f in archive/*.json.gz; do [ -e "$f" ] || continue; Y=$(basename "$f" | cut -c12-15); gh release view "archive-$Y" >/dev/null 2>&1 || gh release create "archive-$Y" --title "Daily archive $Y" --notes "One compressed file per trading day." --latest=false; N=$(basename "$f"); if gh release view "archive-$Y" --json assets --jq '.assets[].name' | grep -qxF "$N"; then L="${f%.json.gz}-later.json.gz"; cp "$f" "$L"; gh release upload "archive-$Y" "$L" --clobber; else gh release upload "archive-$Y" "$f"; fi; done
+      # The record is already saved above. This only adds today's price charts and after-hours prices to the website copy.
+      - name: Add today's price charts
+        if: steps.due.outputs.go == 'yes'
+        run: npm run intraday || echo "charts skipped this time"
       - name: Save data for the next run
         if: steps.due.outputs.go == 'yes'
         run: |
