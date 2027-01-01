@@ -1,2 +1,2 @@
 // One heartbeat: says what is due now and how long to wait before the next look.
-import { beat } from './lib/due.mjs'; for (const [k, v] of Object.entries(beat())) console.log(k + '=' + v);
+import fs from 'node:fs'; import { beat, finishedDay } from './lib/due.mjs'; import { insiderDue } from './lib/insiders.mjs'; let has = false; const day = finishedDay(); try { has = JSON.parse(fs.readFileSync('history/insider.json')).some(r => r.d === day); } catch { /* first run */ } for (const [k, v] of Object.entries({ ...beat(), insider: insiderDue(has, day) ? 'yes' : 'no' })) console.log(k + '=' + v);

@@ -5,6 +5,7 @@ export const TRIALS = [
   { id: 'conf', name: 'Confident only', d: 'Trades only when the model edge is 0.15% or more. Sits out most calm days.' },
   { id: 'raw', name: 'No news check', d: 'The same picks before headlines can veto them. Shows whether the news check earns its place.' },
   { id: 'ca', name: 'TSX only', d: 'Best Canadian stocks only, so there are no currency conversion fees.' },
+  { id: 'ins', name: 'Insider buying', d: 'Up to three stocks whose own insiders bought at least twice in ten days. Logged overnight, before the open.' },
   { id: 'avoid', name: 'Worst rated', d: 'The three lowest-rated stocks. If the model works, these should do badly.' },
 ];
 export function runTrials({ sh, news, summarizeNews, bad, px }) {

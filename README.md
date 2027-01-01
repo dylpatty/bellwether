@@ -29,11 +29,13 @@ Average result per pick after 0.10% trading costs, in years the short-term model
 
 ## How it runs
 
-`nightly.yml` collects, scores, checks news, picks, grades, archives and publishes after each close. Later runs repair a failed or missed one, and stop at once if there is nothing to do. A day's picks never change once made, and picks can never be logged after the market they trade in has opened. `intraday.yml` refreshes prices during the day and never writes the record.
+`nightly.yml` collects, scores, checks news, picks, grades, archives and publishes after each close. Later runs repair a failed or missed one, and stop at once if there is nothing to do. A day's picks never change once made, and picks can never be logged after the market they trade in has opened. `intraday.yml` refreshes prices during the day and never writes the record. `insider.yml` reads SEC insider purchases overnight. `heartbeat.yml` starts all of them on time, because GitHub skips many scheduled runs: each beat waits on a timer, starts what is due, then starts the next beat.
 
 - `history/ledger.json` every official pick and its grade
-- `history/trials.json` six versions of the 24-hour strategy, graded side by side
+- `history/trials.json` seven versions of the 24-hour strategy, graded side by side
 - `history/moves.json` the biggest drops and pops each day, why they happened, and what the model said the night before
+- `history/accuracy.json` how the whole nightly list and the big-move warnings did, graded from the scores saved before the open
+- `history/insider.json` insider purchases per company from SEC filings (company totals, no names)
 - `history/days.json` one row per trading day, including days without picks
 - Release `archive-<year>` one file per day (never replaced; repairs are saved beside it as `-later`) with every price, rating, headline and analyst figure, for testing future versions
 

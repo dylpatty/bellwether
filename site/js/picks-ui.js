@@ -1,6 +1,6 @@
 // Pick cards, the window switch and the honest track-record line. Shared by Today and Picks.
 import { h, put, icon, seg, lp, lc, lx, price, pct, delta, tick, big, chip, day, tip, isCad, toast, count, calm } from './ui.js';
-import { S, D, set, isWatched, toggleWatch, get, lists, saveLists } from './store.js'; import { spark } from './charts.js'; import { status, until, nextDay, nyTime, nyParts, isOpenDay } from './clock.js'; import { live } from './live.js';
+import { S, D, set, isWatched, toggleWatch, get, lists, saveLists } from './store.js'; import { spark } from './charts.js'; import { status, until, nextDay, nyTime, nyParts, isOpenDay } from './clock.js'; import { live } from './live.js'; import { events } from './extra.js';
 export const MODES = [['h24', '24 hours'], ['w1', '1 week'], ['w2', '2 weeks'], ['m1', '1 month'], ['m3', '3 months'], ['m6', '6 months'], ['y1', '1 year'], ['y2', 'Long term']];
 export const ADJ = { h24: '24-hour', w1: '1-week', w2: '2-week', m1: '1-month', m3: '3-month', m6: '6-month', y1: '1-year', y2: 'long-term' }; export const modeName = id => MODES.find(m => m[0] === id)[1]; const SPAN = { h24: 'a day', w1: 'a week', w2: 'two weeks', m1: 'a month', m3: 'three months', m6: 'six months', y1: 'a year', y2: 'two years' }; export const span = id => SPAN[id];
 // Only years the model never saw count here. A small lead that luck could explain is called exactly that.
@@ -60,6 +60,7 @@ export function whatNow() {
     : n < d.buyAt ? ['For the open on ' + dayName(d.buyAt) + ', ' + clockAt(d.buyAt) + ny, 'Opens in ' + until(d.buyAt) + '. The grader buys every pick below at that price and sells ' + (d.sellAt - d.buyAt > 1.5 * 864e5 ? 'at the open on ' + dayName(d.sellAt) + ', so these are held over a break, when news can move prices before you can sell.' : 'a day later.') + ' The dip plan further down is stricter: it only buys what opens 2% lower, and it tested better.']
     : n < d.sellAt ? ['Too late to buy these', 'They were for the open on ' + dayName(d.buyAt) + '. If you bought, sell at the open on ' + dayName(d.sellAt) + '. ' + fresh]
     : ['These picks are finished', 'They were sold at the open on ' + dayName(d.sellAt) + '. ' + fresh];
+  const ev = some && n < d.sellAt ? events(d.buyAt, d.sellAt).filter(e => e.big) : []; if (ev.length) L[1] += ' Watch out: ' + ev.map(e => e.n).join(' and ') + (ev.length > 1 ? ' land' : ' lands') + ' while these are held.';
   return h('div', { class: 'whatnow' + (n >= d.buyAt ? ' past' : '') }, icon('clock', 24), h('div', { class: 'grow' }, h('b', {}, L[0]), h('p', {}, L[1])), h('a', { class: 'link sm hidem', href: 'data/picks.ics' }, 'Add to calendar'));
 }
 export const syncDips = () => document.querySelectorAll('[data-dip]').forEach(r => r.sync?.());

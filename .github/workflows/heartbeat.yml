@@ -30,6 +30,8 @@ jobs:
         run: gh workflow run intraday.yml -f check=true
       - if: steps.beat.outputs.nightly == 'yes'
         run: gh workflow run nightly.yml -f check=true
+      - if: steps.beat.outputs.insider == 'yes'
+        run: gh workflow run insider.yml
       - name: Next beat
         if: always()
         run: gh workflow run heartbeat.yml -f pace="${{ steps.beat.outputs.pace || 'pace-60' }}"

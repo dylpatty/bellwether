@@ -64,5 +64,8 @@
 {"m":"h24","day":20818,"picked":"2026-12-31","y":"MSTR","s":"MSTR","n":"Strategy Inc Class A","x":"NASDAQ","c":"US","px":64.1,"vol":0.061,"score":1},
 {"m":"h24","day":20818,"picked":"2026-12-31","y":"ASST","s":"ASST","n":"Strive Inc. Class A","x":"NASDAQ","c":"US","px":11.98,"vol":0.0808,"score":1},
 {"m":"h24","day":20818,"picked":"2026-12-31","y":"KVYO","s":"KVYO","n":"Klaviyo Inc. Series A","x":"NYSE","c":"US","px":19.31,"vol":0.0358,"score":1}
+],
+"ins": [
+{"m":"h24","day":20818,"picked":"2026-12-31","y":"TEAM","s":"TEAM","n":"Atlassian Corporation Class A","x":"NASDAQ","c":"US","px":127.77,"vol":0.026,"score":2}
 ]
 }
