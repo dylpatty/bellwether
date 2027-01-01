@@ -55,11 +55,11 @@
 {"m":"h24","day":20818,"picked":"2026-12-31","y":"EIF.TO","s":"EIF:TSX","n":"Exchange Income Corporation","x":"TSX","c":"CA","px":128.39,"vol":0.0187,"score":91}
 ],
 "avoid": [
-{"m":"h24","day":20816,"picked":"2026-12-29","y":"USAR","s":"USAR","n":"USA Rare Earth Inc. Class A","x":"NASDAQ","c":"US","px":7.24,"vol":0.0829,"score":1,"entry":7.18,"entryDay":"2026-12-30","now":6.45,"ret":-0.0748,"bench":-0.011,"held":1,"exit":6.65,"exitDay":"2026-12-31","grade":"D","closed":true},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"USAR","s":"USAR","n":"USA Rare Earth Inc. Class A","x":"NASDAQ","c":"US","px":7.24,"vol":0.0829,"score":1,"entry":7.18,"entryDay":"2026-12-30","now":6.45,"ret":-0.0762,"bench":-0.011,"held":1,"exit":6.64,"exitDay":"2026-12-31","grade":"D","closed":true},
 {"m":"h24","day":20816,"picked":"2026-12-29","y":"IREN","s":"IREN","n":"IREN Limited","x":"NASDAQ","c":"US","px":14.12,"vol":0.0654,"score":1,"entry":14.46,"entryDay":"2026-12-30","now":12.63,"ret":-0.1044,"bench":-0.011,"held":1,"exit":12.965,"exitDay":"2026-12-31","grade":"F","closed":true},
-{"m":"h24","day":20816,"picked":"2026-12-29","y":"MXL","s":"MXL","n":"MaxLinear Inc.","x":"NASDAQ","c":"US","px":45.1,"vol":0.0605,"score":1,"entry":45.43,"entryDay":"2026-12-30","now":42.98,"ret":-0.0342,"bench":-0.011,"held":1,"exit":43.92,"exitDay":"2026-12-31","grade":"D","closed":true},
+{"m":"h24","day":20816,"picked":"2026-12-29","y":"MXL","s":"MXL","n":"MaxLinear Inc.","x":"NASDAQ","c":"US","px":45.1,"vol":0.0605,"score":1,"entry":45.43,"entryDay":"2026-12-30","now":42.98,"ret":-0.0393,"bench":-0.011,"held":1,"exit":43.69,"exitDay":"2026-12-31","grade":"D","closed":true},
 {"m":"h24","day":20817,"picked":"2026-12-30","y":"IONQ","s":"IONQ","n":"IonQ Inc.","x":"NYSE","c":"US","px":33.92,"vol":0.0703,"score":1,"entry":33.66,"entryDay":"2026-12-31","now":32.49,"ret":-0.0358,"bench":-0.0067,"held":1},
-{"m":"h24","day":20817,"picked":"2026-12-30","y":"NTSK","s":"NTSK","n":"Netskope Inc. Class A","x":"NASDAQ","c":"US","px":44.88,"vol":0.0681,"score":1,"entry":44.92,"entryDay":"2026-12-31","now":43.72,"ret":-0.0277,"bench":-0.0067,"held":1},
+{"m":"h24","day":20817,"picked":"2026-12-30","y":"NTSK","s":"NTSK","n":"Netskope Inc. Class A","x":"NASDAQ","c":"US","px":44.88,"vol":0.0681,"score":1,"entry":44.95,"entryDay":"2026-12-31","now":43.72,"ret":-0.0284,"bench":-0.0067,"held":1},
 {"m":"h24","day":20817,"picked":"2026-12-30","y":"RBRK","s":"RBRK","n":"Rubrik Inc. Class A","x":"NYSE","c":"US","px":164.62,"vol":0.0704,"score":1,"entry":169.76,"entryDay":"2026-12-31","now":167.97,"ret":-0.0115,"bench":-0.0067,"held":1},
 {"m":"h24","day":20818,"picked":"2026-12-31","y":"MSTR","s":"MSTR","n":"Strategy Inc Class A","x":"NASDAQ","c":"US","px":64.1,"vol":0.061,"score":1},
 {"m":"h24","day":20818,"picked":"2026-12-31","y":"ASST","s":"ASST","n":"Strive Inc. Class A","x":"NASDAQ","c":"US","px":11.98,"vol":0.0808,"score":1},
